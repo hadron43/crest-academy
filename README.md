@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Crest Academy — website
 
-## Getting Started
+A one-page Next.js site built to do one thing: **turn visitors into qualified WhatsApp enquiries.**
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Deploy: push to GitHub and import into [Vercel](https://vercel.com) (free tier is fine). Connect your domain there.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to edit things
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+|---|---|
+| WhatsApp number, phones, address, hours, rating | `src/lib/site.ts` → `site` |
+| Programs, faculty, reviews, FAQs | `src/lib/site.ts` |
+| Photos | `src/assets/photos/` — replace a file **with the same name** and it updates everywhere |
+| Logo | `src/components/Logo.tsx` (a vector re-draw of the signboard logo — swap in the official file when you have it) |
+| Social share image | `public/og.jpg` (1200×630) |
 
-## Learn More
+Search the code for `TODO` to see everything that still needs a real value.
 
-To learn more about Next.js, take a look at the following resources:
+## How the lead funnel works
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Hero + bottom form** asks: parent/student, name, class, goal (Boards/JEE/NEET/Foundation), subjects, and (optionally) timing and school.
+2. On submit it opens WhatsApp with a **structured message** already typed, for example:
+   ```
+   Hi Crest Academy! I'd like to book a *free demo class*.
+   • I am the: Parent
+   • Student's name: Riya Sharma
+   • Class: Class 11
+   • Goal: NEET
+   • Subjects: Physics, Biology
+   Please share batch timings and fees.
+   ```
+   You know exactly who they are before replying, so you can answer fast and personally.
+3. Every program card has its own pre-filled WhatsApp button ("Get timings & fees").
+4. On mobile, a sticky **Call | WhatsApp** bar appears after the first scroll. On desktop, a floating WhatsApp bubble appears.
+5. Every WhatsApp or call click fires a `whatsapp_lead` event (GA4 / Google Tag Manager / Meta Pixel, whichever is installed). See `src/lib/whatsapp.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Tips to keep lead quality high
+- Use **WhatsApp Business** with a greeting message, quick replies for fees and timings, and labels (New lead / Demo booked / Joined).
+- Reply within 15 minutes during working hours. Speed is the biggest factor in whether an enquiry converts.
+- Put the site link on your Google Business Profile (it currently has **no website**) and in your Instagram bio.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO included
+- Title and description targeting "Physics / Chemistry / NEET / JEE coaching Munirka".
+- `LocalBusiness` + `EducationalOrganization` structured data with your 5.0★ (259 reviews) rating, address, geo and hours.
+- `FAQPage` structured data, so FAQs can show directly in Google results.
