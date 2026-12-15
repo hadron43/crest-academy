@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
-import { site, faqs } from "@/lib/site";
+import { site, faqs, branches } from "@/lib/site";
 import "./globals.css";
 
 const heading = Bricolage_Grotesque({
@@ -77,6 +77,23 @@ const jsonLd = {
         reviewCount: site.rating.count,
       },
       hasMap: site.mapsLink,
+      department: branches
+        .filter((b) => b.id !== "munirka" && b.address)
+        .map((b) => ({
+          "@type": ["EducationalOrganization", "LocalBusiness"],
+          name: `${site.name}, ${b.name}`,
+          url: site.url,
+          telephone: site.phones[0],
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: b.address,
+            addressLocality: site.address.city,
+            addressRegion: "Delhi",
+            addressCountry: "IN",
+          },
+          ...(b.geo && { geo: { "@type": "GeoCoordinates", latitude: b.geo.lat, longitude: b.geo.lng } }),
+          ...(b.mapsLink && { hasMap: b.mapsLink }),
+        })),
     },
     {
       "@type": "FAQPage",

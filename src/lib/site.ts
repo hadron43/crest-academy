@@ -40,6 +40,7 @@ export type Branch = {
   address?: string;
   landmark?: string;
   mapsLink?: string;
+  geo?: { lat: number; lng: number };
 };
 
 export const branches: Branch[] = [
@@ -50,15 +51,17 @@ export const branches: Branch[] = [
     address: `${site.address.line1}, ${site.address.line2}, ${site.address.city} ${site.address.pin}`,
     landmark: site.address.landmark,
     mapsLink: site.mapsLink,
+    geo: site.geo,
   },
   {
     id: "vasant-kunj",
     name: "Vasant Kunj",
     tag: "Second branch",
-    // TODO: add the Vasant Kunj street address, landmark and Google Maps link here.
-    address: undefined,
+    address: "Flat No. 6102/2, Ground Floor, D-6, Shantushti Apartment, Vasant Kunj, New Delhi 110070",
     landmark: undefined,
-    mapsLink: undefined,
+    // Dropped pin; swap for the Google Maps listing link once it is live.
+    mapsLink: "https://www.google.com/maps?q=28.52689552307129,77.14897918701172&z=17&hl=en",
+    geo: { lat: 28.52689552307129, lng: 77.14897918701172 },
   },
 ];
 
@@ -291,7 +294,7 @@ export const faqs = [
   },
   {
     q: "Where are your branches?",
-    a: "We have two branches. Our main centre is at D-211, Laxman Singh Complex-I (Basement), Baba Gangnath Market, Munirka, New Delhi 110067, a short walk from Munirka Metro Station. Our second branch is in Vasant Kunj; message us on WhatsApp and we'll share the exact address and batch timings there.",
+    a: "We have two branches. Our main centre is at D-211, Laxman Singh Complex-I (Basement), Baba Gangnath Market, Munirka, New Delhi 110067, a short walk from Munirka Metro Station. Our second branch is at Flat No. 6102/2, Ground Floor, D-6, Shantushti Apartment, Vasant Kunj, New Delhi 110070.",
   },
   {
     q: "Do you cover NCERT and school exams too, or only JEE/NEET?",
