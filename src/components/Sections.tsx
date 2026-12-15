@@ -1,6 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
 import {
   site,
+  branches,
+  branchNames,
   programs,
   faculty,
   reviews,
@@ -93,12 +95,10 @@ export function Hero() {
         priority
         placeholder="blur"
         sizes="100vw"
-        className="object-cover object-[center_30%] opacity-40"
+        className="object-cover object-[center_30%]"
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-plum-900 via-plum-900/85 to-plum-800/60" />
-      <div className="grain absolute inset-0" />
-      <div className="absolute -right-40 -top-40 size-[34rem] rounded-full bg-rose-crest/20 blur-3xl" />
-      <div className="absolute -bottom-40 -left-20 size-[30rem] rounded-full bg-sky-crest/20 blur-3xl" />
+      {/* Darken only where the text sits: top-to-bottom on mobile, left-to-right on desktop. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-plum-900/75 via-plum-900/60 to-plum-900/90 lg:bg-gradient-to-r lg:from-plum-900/90 lg:via-plum-900/55 lg:to-plum-900/25" />
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-28 sm:px-6 sm:pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24">
         <div className="flex flex-col justify-center">
@@ -125,8 +125,8 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-plum-100/80 sm:text-xl">
-            Physics, Chemistry, Maths &amp; Biology coaching in <strong className="text-white">Munirka, New Delhi</strong>{" "}
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 [text-shadow:0_1px_12px_rgb(0_0_0/0.35)] sm:text-xl">
+            Physics, Chemistry, Maths &amp; Biology coaching at <strong className="text-white">two branches in Munirka &amp; Vasant Kunj</strong>, New Delhi,{" "}
             for Class 9–12, CBSE Boards, JEE &amp; NEET. Physics is taught by an <strong className="text-white">IIT Delhi alumnus</strong> with 10+ years of experience.
           </p>
 
@@ -135,7 +135,7 @@ export function Hero() {
               "11 students scored 95 in Physics (CBSE boards)",
               "Test after every chapter",
               "Personal doubt clearing",
-              "2 min from Munirka Metro",
+              `2 branches: ${branchNames}`,
             ].map((t) => (
               <li key={t} className="flex items-center gap-2.5">
                 <span className="grid size-5 shrink-0 place-items-center rounded-full bg-wa/20 text-wa">
@@ -187,7 +187,7 @@ export function TrustStrip() {
     "JEE Main & Advanced",
     "NEET",
     "Chapter-wise tests",
-    "Munirka, New Delhi",
+    "2 branches: Munirka & Vasant Kunj",
   ];
   const row = [...items, ...items];
   return (
@@ -663,22 +663,60 @@ export function Visit() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
         <div className="flex flex-col">
           <Eyebrow>Visit us</Eyebrow>
-          <H2>Right in the heart of Munirka</H2>
+          <H2>Two branches in South Delhi</H2>
           <p className="mt-4 text-lg text-ink/60">
-            Easy to reach from RK Puram, Vasant Vihar, Vasant Kunj, Ber Sarai, Katwaria Sarai and JNU.
+            Study at whichever is closer: Munirka or Vasant Kunj. Easy to reach from RK Puram, Vasant Vihar, Ber Sarai,
+            Katwaria Sarai, Mahipalpur and JNU.
           </p>
 
-          <dl className="mt-8 space-y-5">
-            <div className="flex gap-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-plum-50 text-plum-600"><PinIcon /></span>
-              <div>
-                <dt className="font-semibold">Address</dt>
-                <dd className="text-ink/70">
-                  {site.address.line1}, {site.address.line2}, {site.address.city} {site.address.pin}
-                </dd>
-                <dd className="mt-1 text-sm text-plum-600">{site.address.landmark}</dd>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {branches.map((b) => (
+              <div key={b.id} className="flex flex-col rounded-2xl bg-plum-50/60 p-5 ring-1 ring-plum-100">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-plum-600 ring-1 ring-plum-100">
+                    <PinIcon className="size-5" />
+                  </span>
+                  <div>
+                    <p className="font-display text-lg font-bold leading-tight">{b.name}</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-rose-crest">{b.tag}</p>
+                  </div>
+                </div>
+                {b.address ? (
+                  <>
+                    <p className="mt-4 text-sm text-ink/70">{b.address}</p>
+                    {b.landmark && <p className="mt-1 text-sm text-plum-600">{b.landmark}</p>}
+                  </>
+                ) : (
+                  <p className="mt-4 text-sm text-ink/70">
+                    Message us on WhatsApp for the exact address and batch timings at this branch.
+                  </p>
+                )}
+                <div className="mt-auto pt-4">
+                  {b.mapsLink ? (
+                    <a
+                      href={b.mapsLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-plum-700 hover:text-plum-900"
+                    >
+                      Get directions <ArrowIcon className="size-4" />
+                    </a>
+                  ) : (
+                    <WaButton
+                      source={`branch_${b.id}`}
+                      message={`Hi Crest Academy! Please share the address and batch timings of your ${b.name} branch.`}
+                      variant="outline"
+                      className="!px-4 !py-2 text-sm"
+                    >
+                      Ask for the address
+                    </WaButton>
+                  )}
+                </div>
               </div>
-            </div>
+            ))}
+          </div>
+
+          <dl className="mt-8 space-y-5">
             <div className="flex gap-4">
               <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-plum-50 text-plum-600"><ClockIcon /></span>
               <div>
@@ -706,9 +744,9 @@ export function Visit() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-plum-700 px-6 py-3.5 font-semibold text-white transition hover:bg-plum-800"
             >
-              <PinIcon className="size-4" /> Get directions
+              <PinIcon className="size-4" /> Directions to Munirka
             </a>
-            <WaButton source="visit" message="Hi Crest Academy! I'd like to visit the centre. When can I come?" variant="outline">
+            <WaButton source="visit" message="Hi Crest Academy! I'd like to visit one of your branches (Munirka / Vasant Kunj). When can I come?" variant="outline">
               Plan a visit
             </WaButton>
           </div>
@@ -716,7 +754,7 @@ export function Visit() {
 
         <div className="relative min-h-[320px] overflow-hidden rounded-3xl ring-1 ring-plum-100 sm:min-h-[420px]">
           <iframe
-            title="Crest Academy on Google Maps"
+            title="Crest Academy Munirka on Google Maps"
             src={site.mapsEmbed}
             className="absolute inset-0 size-full"
             loading="lazy"
@@ -763,13 +801,16 @@ export function Footer() {
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs text-sm">
-            Physics, Chemistry, Maths &amp; Biology coaching for Class 9–12, CBSE Boards, JEE &amp; NEET in Munirka, New Delhi.
+            Physics, Chemistry, Maths &amp; Biology coaching for Class 9–12, CBSE Boards, JEE &amp; NEET. Two branches in New Delhi: Munirka &amp; Vasant Kunj.
           </p>
         </div>
         <div className="text-sm">
           <p className="mb-3 font-semibold text-white">Contact</p>
+          <p className="font-medium text-white/90">Munirka (main centre)</p>
           <p>{site.address.line1}</p>
           <p>{site.address.line2}, {site.address.city} {site.address.pin}</p>
+          <p className="mt-2 font-medium text-white/90">Vasant Kunj branch</p>
+          <p>{branches[1].address ?? "Address on WhatsApp request"}</p>
           <p className="mt-2">
             {site.phones.map((p, i) => (
               <span key={p}>
@@ -792,7 +833,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto mt-10 max-w-7xl border-t border-white/10 px-4 pt-6 text-xs text-white/40 sm:px-6">
-        © Crest Academy, Munirka. All rights reserved.
+        © Crest Academy, Munirka &amp; Vasant Kunj. All rights reserved.
       </div>
     </footer>
   );

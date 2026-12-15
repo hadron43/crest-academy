@@ -14,9 +14,9 @@ const body = Inter({
   subsets: ["latin"],
 });
 
-const title = "Crest Academy Munirka | Physics, Chemistry, Maths & Biology Coaching, Class 9–12, JEE & NEET";
+const title = "Crest Academy Munirka & Vasant Kunj | Physics, Chemistry, Maths & Biology Coaching, Class 9–12, JEE & NEET";
 const description =
-  "Rated 5.0★ by 259 students on Google. Crest Academy in Munirka, New Delhi offers Physics, Chemistry, Maths & Biology coaching for Class 9–12, CBSE boards, JEE and NEET, with Physics taught by an IIT Delhi alumnus. Book a free demo class on WhatsApp.";
+  "Rated 5.0★ by 259 students on Google. Crest Academy, with branches in Munirka and Vasant Kunj, New Delhi, offers Physics, Chemistry, Maths & Biology coaching for Class 9–12, CBSE boards, JEE and NEET, with Physics taught by an IIT Delhi alumnus. Book a free demo class on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -26,6 +26,8 @@ export const metadata: Metadata = {
     "physics coaching Munirka",
     "chemistry coaching Munirka",
     "NEET coaching Munirka",
+    "physics coaching Vasant Kunj",
+    "NEET JEE coaching Vasant Kunj",
     "JEE coaching South Delhi",
     "class 11 12 physics tuition Delhi",
     "Crest Academy",

@@ -31,6 +31,40 @@ export const site = {
   rating: { value: 5.0, count: 259 },
 } as const;
 
+export type Branch = {
+  id: string;
+  name: string;
+  /** Short tag shown on the card, e.g. "Main centre". */
+  tag: string;
+  /** Full street address. Leave undefined until it is confirmed: the site then asks visitors to WhatsApp for it. */
+  address?: string;
+  landmark?: string;
+  mapsLink?: string;
+};
+
+export const branches: Branch[] = [
+  {
+    id: "munirka",
+    name: "Munirka",
+    tag: "Main centre",
+    address: `${site.address.line1}, ${site.address.line2}, ${site.address.city} ${site.address.pin}`,
+    landmark: site.address.landmark,
+    mapsLink: site.mapsLink,
+  },
+  {
+    id: "vasant-kunj",
+    name: "Vasant Kunj",
+    tag: "Second branch",
+    // TODO: add the Vasant Kunj street address, landmark and Google Maps link here.
+    address: undefined,
+    landmark: undefined,
+    mapsLink: undefined,
+  },
+];
+
+/** "Munirka & Vasant Kunj" */
+export const branchNames = branches.map((b) => b.name).join(" & ");
+
 export type Program = {
   id: string;
   title: string;
@@ -256,8 +290,8 @@ export const faqs = [
     a: "There is a test after every chapter, regular assignments, and doubts are cleared personally. Parents can ask for progress updates anytime.",
   },
   {
-    q: "Where exactly are you located?",
-    a: "D-211, Laxman Singh Complex-I (Basement), Baba Gangnath Market, Munirka, New Delhi 110067 — a short walk from Munirka Metro Station.",
+    q: "Where are your branches?",
+    a: "We have two branches. Our main centre is at D-211, Laxman Singh Complex-I (Basement), Baba Gangnath Market, Munirka, New Delhi 110067, a short walk from Munirka Metro Station. Our second branch is in Vasant Kunj; message us on WhatsApp and we'll share the exact address and batch timings there.",
   },
   {
     q: "Do you cover NCERT and school exams too, or only JEE/NEET?",

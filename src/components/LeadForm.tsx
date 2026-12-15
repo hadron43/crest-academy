@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { trackLead, waLink } from "@/lib/whatsapp";
+import { branches } from "@/lib/site";
 import { WhatsAppIcon, CheckIcon } from "./icons";
 
 const CLASSES = ["Class 9", "Class 10", "Class 11", "Class 12", "12th pass / Dropper"];
 const GOALS = ["School / Boards", "JEE", "NEET", "Foundation / Olympiad"];
 const SUBJECTS = ["Physics", "Chemistry", "Maths", "Biology"];
 const TIMINGS = ["Morning", "Afternoon", "Evening", "Weekends"];
+const BRANCHES = branches.map((b) => b.name);
 
 function Chip({
   selected,
@@ -56,6 +58,7 @@ export function LeadForm({ id = "enquire" }: { id?: string }) {
   const [goal, setGoal] = useState("");
   const [subjects, setSubjects] = useState<string[]>([]);
   const [timing, setTiming] = useState("");
+  const [branch, setBranch] = useState("");
   const [area, setArea] = useState("");
   const [touched, setTouched] = useState(false);
 
@@ -74,6 +77,7 @@ export function LeadForm({ id = "enquire" }: { id?: string }) {
       `• Goal: ${goal}`,
       `• Subjects: ${subjects.length ? subjects.join(", ") : "Need guidance"}`,
     ];
+    if (branch) lines.push(`• Preferred branch: ${branch}`);
     if (timing) lines.push(`• Preferred timing: ${timing}`);
     if (area.trim()) lines.push(`• School / area: ${area.trim()}`);
     lines.push(``, `Please share batch timings and fees.`);
@@ -84,7 +88,7 @@ export function LeadForm({ id = "enquire" }: { id?: string }) {
     e.preventDefault();
     setTouched(true);
     if (missing) return;
-    trackLead("enquiry_form", { class: cls, goal, subjects: subjects.join("|"), who });
+    trackLead("enquiry_form", { class: cls, goal, subjects: subjects.join("|"), who, branch });
     window.open(waLink(buildMessage()), "_blank", "noopener,noreferrer");
   }
 
@@ -174,10 +178,20 @@ export function LeadForm({ id = "enquire" }: { id?: string }) {
 
         <details className="group">
           <summary className="cursor-pointer list-none text-sm font-semibold text-plum-600 hover:text-plum-800">
-            <span className="group-open:hidden">+ Add timing & school (optional)</span>
+            <span className="group-open:hidden">+ Add branch, timing & school (optional)</span>
             <span className="hidden group-open:inline">− Optional details</span>
           </summary>
           <div className="mt-4 space-y-4">
+            <div>
+              <p className="mb-2 text-sm font-semibold">Preferred branch</p>
+              <div className="flex flex-wrap gap-2">
+                {BRANCHES.map((b) => (
+                  <Chip key={b} selected={branch === b} onClick={() => setBranch(branch === b ? "" : b)}>
+                    {b}
+                  </Chip>
+                ))}
+              </div>
+            </div>
             <div>
               <p className="mb-2 text-sm font-semibold">Preferred batch timing</p>
               <div className="flex flex-wrap gap-2">
